@@ -1,0 +1,33 @@
+<form [formGroup]="form" (ngSubmit)="recoger()" class="formulario">
+  <h2>Configuración de la partida</h2>
+
+  <div class="campo">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" formControlName="nombre" />
+    <small class="feedback error">{{ mensaje('nombre') }}</small>
+    @if (correcto('nombre')) { <span class="tick">✅</span> }
+  </div>
+
+  <div class="campo">
+    <label for="apellido">Apellido</label>
+    <input id="apellido" type="text" formControlName="apellido" />
+    <small class="feedback error">{{ mensaje('apellido') }}</small>
+    @if (correcto('apellido')) { <span class="tick">✅</span> }
+  </div>
+
+  <div class="campo">
+    <label for="rango">Rango máximo (genera un número entre 0 y el valor – 1)</label>
+    <input id="rango" type="number" formControlName="rango" [min]="rangoMinimo" />
+    <small class="feedback error">{{ mensaje('rango') }}</small>
+    @if (correcto('rango')) { <span class="tick">✅</span> }
+  </div>
+
+  <div class="campo">
+    <label for="intentos">Número de intentos</label>
+    <input id="intentos" type="number" formControlName="intentos" min="1" />
+    <small class="feedback error">{{ mensaje('intentos') }}</small>
+    @if (correcto('intentos')) { <span class="tick">✅</span> }
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">Recoger Datos</button>
+</form>

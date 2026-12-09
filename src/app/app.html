@@ -1,0 +1,5 @@
+<app-configuracion-form (recogida)="onRecogida($event)" />
+
+@if (configuracion(); as c) {
+  <p class="resumen">Configuración recogida: {{ c.nombre }} {{ c.apellido }}, rango {{ c.rango }}, {{ c.intentos }} intentos.</p>
+}
