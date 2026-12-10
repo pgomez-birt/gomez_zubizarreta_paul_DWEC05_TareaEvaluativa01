@@ -1,0 +1,23 @@
+<section class="ranking">
+  <h2>Mejores partidas</h2>
+  @if (partidas().length === 0) {
+    <p>Todavía no hay partidas ganadas.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>#</th><th>Jugador</th><th>Intentos</th><th>Rango</th><th>Fecha</th></tr>
+      </thead>
+      <tbody>
+        @for (p of partidas(); track $index; let i = $index) {
+          <tr>
+            <td>{{ i + 1 }}</td>
+            <td>{{ p.jugador }}</td>
+            <td>{{ p.intentosUsados }}</td>
+            <td>{{ p.rango }}</td>
+            <td>{{ p.fecha }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

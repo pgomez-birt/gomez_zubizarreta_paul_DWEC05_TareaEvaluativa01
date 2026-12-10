@@ -1,11 +1,12 @@
 import { Component, computed, signal } from '@angular/core';
 import { ConfiguracionForm } from './configuracion-form/configuracion-form';
 import { Juego } from './juego/juego';
+import { Ranking } from './ranking/ranking';
 import { Configuracion } from './models/configuracion';
 
 @Component({
   selector: 'app-root',
-  imports: [ConfiguracionForm, Juego],
+  imports: [ConfiguracionForm, Juego, Ranking],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

@@ -6,6 +6,7 @@ import {
   ValidationErrors,
 } from '@angular/forms';
 import { Configuracion } from '../models/configuracion';
+import { RankingService } from '../ranking/ranking.service';
 
 /** Categoría de la pista que recibe el jugador tras cada intento. */
 export type TipoPista = 'pasaste' | 'caliente' | 'templado' | 'frio' | 'ganado';
@@ -24,6 +25,7 @@ export interface Intento {
 })
 export class Juego implements OnInit {
   private readonly fb = inject(FormBuilder);
+  private readonly ranking = inject(RankingService);
 
   /** Configuración recogida en el ejercicio 1. */
   readonly configuracion = input.required<Configuracion>();
@@ -87,6 +89,13 @@ export class Juego implements OnInit {
 
     if (tipo === 'ganado') {
       this.ganado.set(true);
+      const c = this.configuracion();
+      this.ranking.registrar({
+        jugador: `${c.nombre} ${c.apellido}`,
+        intentosUsados: c.intentos - this.intentosRestantes(),
+        rango: c.rango,
+        fecha: new Date().toLocaleDateString('es-ES'),
+      });
     } else if (this.intentosRestantes() === 0) {
       this.mensajeFinal.set(`Se acabaron los intentos. El número era ${this.secreto}.`);
     }
