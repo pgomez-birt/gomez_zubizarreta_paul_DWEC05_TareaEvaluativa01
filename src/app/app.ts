@@ -1,15 +1,17 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { ConfiguracionForm } from './configuracion-form/configuracion-form';
+import { Juego } from './juego/juego';
 import { Configuracion } from './models/configuracion';
 
 @Component({
   selector: 'app-root',
-  imports: [ConfiguracionForm],
+  imports: [ConfiguracionForm, Juego],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   protected readonly configuracion = signal<Configuracion | null>(null);
+  protected readonly jugando = computed(() => this.configuracion() !== null);
 
   protected onRecogida(config: Configuracion): void {
     this.configuracion.set(config);

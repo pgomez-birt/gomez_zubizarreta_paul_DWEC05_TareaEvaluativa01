@@ -1,0 +1,24 @@
+<section class="juego">
+  <h2>Ongi Etorri {{ configuracion().nombre }} {{ configuracion().apellido }}.</h2>
+  <p>Intentos restantes: <strong>{{ intentosRestantes() }}</strong></p>
+
+  <form [formGroup]="form" (ngSubmit)="enviar()" class="entrada">
+    <label for="numero">Tu número (entre 0 y {{ configuracion().rango - 1 }})</label>
+    <input id="numero" type="number" formControlName="numero" />
+    <small class="feedback error">{{ errorNumero() }}</small>
+    <button type="submit" [disabled]="form.invalid || terminado()">Enviar</button>
+  </form>
+
+  <ul class="historial">
+    @for (intento of intentos(); track $index) {
+      <li [class]="intento.tipo">{{ intento.numero }} → {{ intento.texto }}</li>
+    }
+  </ul>
+
+  @if (mensajeFinal(); as msg) {
+    <p class="final">{{ msg }}</p>
+  }
+  @if (ganado()) {
+    <p class="final ganado">¡Enhorabuena, has adivinado el número!</p>
+  }
+</section>

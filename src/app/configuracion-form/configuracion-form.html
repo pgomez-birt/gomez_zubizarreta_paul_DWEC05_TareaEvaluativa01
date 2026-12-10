@@ -29,5 +29,5 @@
     @if (correcto('intentos')) { <span class="tick">✅</span> }
   </div>
 
-  <button type="submit" [disabled]="form.invalid">Recoger Datos</button>
+  <button type="submit" [disabled]="form.invalid || bloqueado()">Recoger Datos</button>
 </form>

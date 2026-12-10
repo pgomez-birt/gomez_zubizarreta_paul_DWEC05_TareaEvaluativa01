@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, effect, inject, input, output } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -30,6 +30,9 @@ export class ConfiguracionForm {
   /** Emite la configuración cuando el usuario pulsa "Recoger Datos". */
   readonly recogida = output<Configuracion>();
 
+  /** Cuando es true, todos los campos quedan bloqueados (la partida ya ha empezado). */
+  readonly bloqueado = input(false);
+
   readonly form = this.fb.nonNullable.group({
     nombre: ['', [Validators.required, noVacio]],
     apellido: ['', [Validators.required, noVacio]],
@@ -38,6 +41,16 @@ export class ConfiguracionForm {
   });
 
   readonly rangoMinimo = RANGO_MINIMO;
+
+  constructor() {
+    effect(() => {
+      if (this.bloqueado()) {
+        this.form.disable();
+      } else {
+        this.form.enable();
+      }
+    });
+  }
 
   /** Mensaje de feedback para un campo, o null si el campo es correcto o aún no se ha tocado. */
   mensaje(campo: 'nombre' | 'apellido' | 'rango' | 'intentos'): string | null {
@@ -69,7 +82,7 @@ export class ConfiguracionForm {
   }
 
   recoger(): void {
-    if (this.form.invalid) {
+    if (this.form.invalid || this.bloqueado()) {
       return;
     }
     const v = this.form.getRawValue();
