@@ -1,0 +1,31 @@
+<section class="resumen">
+  <h2>Resumen</h2>
+
+  <div class="kpis">
+    <div class="kpi"><span>{{ kpiTotal() }}</span>Victorias</div>
+    <div class="kpi"><span>{{ kpiMejor() ?? '–' }}</span>Mejor marca (intentos)</div>
+    <div class="kpi"><span>{{ kpiMedia() ?? '–' }}</span>Media de intentos</div>
+    <div class="kpi"><span>{{ kpiJugadores() }}</span>Jugadores</div>
+  </div>
+
+  <label for="filtro">Filtrar por rango</label>
+  <select id="filtro" (change)="elegirRango($any($event.target).value)">
+    <option value="0">Todos</option>
+    @for (r of rangos(); track r) {
+      <option [value]="r" [selected]="filtroRango() === r">Rango {{ r }}</option>
+    }
+  </select>
+
+  @if (barras().length === 0) {
+    <p>No hay datos para mostrar.</p>
+  } @else {
+    <div class="grafico" aria-label="Victorias por número de intentos">
+      @for (b of barras(); track b.intentos) {
+        <div class="barra-fila">
+          <span class="etiqueta">{{ b.intentos }} int.</span>
+          <div class="barra" [style.width.%]="b.pct">{{ b.n }}</div>
+        </div>
+      }
+    </div>
+  }
+</section>
