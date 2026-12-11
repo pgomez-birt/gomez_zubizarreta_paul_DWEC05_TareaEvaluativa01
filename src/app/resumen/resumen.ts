@@ -20,7 +20,11 @@ export class Resumen {
 
   protected readonly visibles = computed(() => {
     const f = this.filtroRango();
-    return f === 0 ? this.partidas() : this.partidas().filter((p) => p.rango === f);
+    // Si el rango filtrado ya no existe (por ejemplo, tras borrar el ranking), se muestran todas.
+    if (f === 0 || !this.rangos().includes(f)) {
+      return this.partidas();
+    }
+    return this.partidas().filter((p) => p.rango === f);
   });
 
   protected readonly kpiTotal = computed(() => this.visibles().length);
