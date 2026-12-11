@@ -1,4 +1,4 @@
-<section class="resumen">
+<section class="tarjeta resumen">
   <h2>Resumen</h2>
 
   <div class="kpis">
@@ -8,23 +8,32 @@
     <div class="kpi"><span>{{ kpiJugadores() }}</span>Jugadores</div>
   </div>
 
-  <label for="filtro">Filtrar por rango</label>
-  <select id="filtro" (change)="elegirRango($any($event.target).value)">
-    <option value="0">Todos</option>
-    @for (r of rangos(); track r) {
-      <option [value]="r" [selected]="filtroRango() === r">Rango {{ r }}</option>
-    }
-  </select>
+  <div class="filtro">
+    <label for="filtro">Filtrar por rango</label>
+    <select id="filtro" (change)="elegirRango($any($event.target).value)">
+      <option value="0">Todos</option>
+      @for (r of rangos(); track r) {
+        <option [value]="r" [selected]="filtroRango() === r">Rango {{ r }}</option>
+      }
+    </select>
+  </div>
 
   @if (barras().length === 0) {
     <p>No hay datos para mostrar.</p>
   } @else {
+    <p class="ayuda">Victorias por número de intentos. Pulsa una barra para resaltar esas partidas en el ranking.</p>
     <div class="grafico" aria-label="Victorias por número de intentos">
       @for (b of barras(); track b.intentos) {
-        <div class="barra-fila">
+        <button
+          type="button"
+          class="barra-fila"
+          [class.activa]="resaltado() === b.intentos"
+          [attr.aria-pressed]="resaltado() === b.intentos"
+          (click)="ranking.alternarResaltado(b.intentos)"
+        >
           <span class="etiqueta">{{ b.intentos }} int.</span>
-          <div class="barra" [style.width.%]="b.pct">{{ b.n }}</div>
-        </div>
+          <span class="barra" [style.width.%]="b.pct">{{ b.n }}</span>
+        </button>
       }
     </div>
   }

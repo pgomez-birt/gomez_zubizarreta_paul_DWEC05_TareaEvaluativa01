@@ -1,8 +1,19 @@
-<app-configuracion-form [bloqueado]="jugando()" (recogida)="onRecogida($event)" />
+<header class="cabecera">
+  <h1>Adivina el número</h1>
+  <p>Configura la partida, adivina el número secreto y entra en el ranking.</p>
+</header>
 
-@if (configuracion(); as c) {
-  <app-juego [configuracion]="c" />
-}
+<main class="layout">
+  <div class="columna">
+    <app-configuracion-form [bloqueado]="jugando()" (recogida)="onRecogida($event)" />
+    @if (configuracion(); as c) {
+      <app-juego [configuracion]="c" (nuevaPartida)="onNuevaPartida()" />
+    }
+  </div>
+  <div class="columna">
+    <app-resumen />
+    <app-ranking />
+  </div>
+</main>
 
-<app-resumen />
-<app-ranking />
+<footer class="pie">Paul Gómez Zubizarreta · DWEC05</footer>

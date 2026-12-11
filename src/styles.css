@@ -1,1 +1,91 @@
-/* You can add global styles to this file, and also import other style files */
+/* Estilos globales compartidos por todos los componentes. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1e293b;
+  background: linear-gradient(160deg, #dbeafe 0%, #f8fafc 55%);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+}
+
+.tarjeta {
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+label {
+  font-size: 0.95rem;
+}
+
+input {
+  padding: 0.55rem 0.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+input:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+button {
+  padding: 0.65rem;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+button.secundario {
+  background: #0f766e;
+}
+
+button.secundario:hover {
+  background: #115e59;
+}
+
+button.enlace {
+  padding: 0.2rem 0.4rem;
+  background: transparent;
+  color: #dc2626;
+  font-size: 0.85rem;
+}
+
+button.enlace:hover {
+  background: #fef2f2;
+}
+
+.feedback.error {
+  color: red;
+  min-height: 1em;
+}

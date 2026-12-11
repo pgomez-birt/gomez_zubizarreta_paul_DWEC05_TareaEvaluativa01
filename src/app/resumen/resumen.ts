@@ -7,8 +7,9 @@ import { RankingService } from '../ranking/ranking.service';
   styleUrl: './resumen.css',
 })
 export class Resumen {
-  private readonly ranking = inject(RankingService);
+  protected readonly ranking = inject(RankingService);
   protected readonly partidas = this.ranking.partidas;
+  protected readonly resaltado = this.ranking.resaltado;
 
   /** Rango seleccionado en el gráfico. 0 significa todos. */
   protected readonly filtroRango = signal(0);

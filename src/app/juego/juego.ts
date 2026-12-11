@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -6,10 +6,8 @@ import {
   ValidationErrors,
 } from '@angular/forms';
 import { Configuracion } from '../models/configuracion';
+import { calcularPista, TipoPista } from '../models/pista';
 import { RankingService } from '../ranking/ranking.service';
-
-/** Categoría de la pista que recibe el jugador tras cada intento. */
-export type TipoPista = 'pasaste' | 'caliente' | 'templado' | 'frio' | 'ganado';
 
 export interface Intento {
   numero: number;
@@ -30,6 +28,9 @@ export class Juego implements OnInit {
   /** Configuración recogida en el ejercicio 1. */
   readonly configuracion = input.required<Configuracion>();
 
+  /** Avisa al componente padre de que el jugador quiere empezar otra partida. */
+  readonly nuevaPartida = output<void>();
+
   /** Número secreto que hay que adivinar. Se genera al iniciar la partida. */
   private secreto = 0;
 
@@ -38,6 +39,12 @@ export class Juego implements OnInit {
   readonly ganado = signal(false);
   readonly terminado = computed(() => this.ganado() || this.intentosRestantes() === 0);
   readonly mensajeFinal = signal<string | null>(null);
+
+  /** Porcentaje de intentos gastados, para la barra de progreso. */
+  readonly progreso = computed(() => {
+    const total = this.configuracion().intentos;
+    return ((total - this.intentosRestantes()) / total) * 100;
+  });
 
   /** El campo del número valida que esté en el rango [0, rango - 1]. */
   readonly form = this.fb.nonNullable.group({
@@ -82,7 +89,7 @@ export class Juego implements OnInit {
       return;
     }
     const numero = Number(this.form.getRawValue().numero);
-    const { texto, tipo } = this.evaluar(numero);
+    const { texto, tipo } = calcularPista(numero, this.secreto);
 
     this.intentos.update((lista) => [...lista, { numero, texto, tipo }]);
     this.intentosRestantes.update((n) => n - 1);
@@ -105,17 +112,7 @@ export class Juego implements OnInit {
     }
   }
 
-  /** Compara el intento con el número secreto y devuelve la pista correspondiente. */
-  private evaluar(numero: number): { texto: string; tipo: TipoPista } {
-    if (numero > this.secreto) {
-      return { texto: 'Te pasaste', tipo: 'pasaste' };
-    }
-    if (numero === this.secreto) {
-      return { texto: 'Has Ganado', tipo: 'ganado' };
-    }
-    const diferencia = this.secreto - numero;
-    if (diferencia === 1) return { texto: 'Caliente', tipo: 'caliente' };
-    if (diferencia === 2) return { texto: 'Templado', tipo: 'templado' };
-    return { texto: 'Frío', tipo: 'frio' };
+  reiniciar(): void {
+    this.nuevaPartida.emit();
   }
 }

@@ -18,4 +18,9 @@ export class App {
   protected onRecogida(config: Configuracion): void {
     this.configuracion.set(config);
   }
+
+  /** Vuelve a la configuración: desbloquea el formulario y elimina la partida actual. */
+  protected onNuevaPartida(): void {
+    this.configuracion.set(null);
+  }
 }

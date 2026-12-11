@@ -1,15 +1,24 @@
-<section class="ranking">
-  <h2>Mejores partidas</h2>
+<section class="tarjeta ranking">
+  <div class="titulo">
+    <h2>Mejores partidas</h2>
+    @if (partidas().length > 0) {
+      <button type="button" class="enlace" (click)="borrar()">Borrar ranking</button>
+    }
+  </div>
+
   @if (partidas().length === 0) {
     <p>Todavía no hay partidas ganadas.</p>
   } @else {
+    @if (resaltado() !== null) {
+      <p class="aviso">Resaltadas las partidas ganadas en {{ resaltado() }} intentos.</p>
+    }
     <table>
       <thead>
         <tr><th>#</th><th>Jugador</th><th>Intentos</th><th>Rango</th><th>Fecha</th></tr>
       </thead>
       <tbody>
         @for (p of partidas(); track $index; let i = $index) {
-          <tr>
+          <tr [class.resaltada]="resaltado() === p.intentosUsados">
             <td>{{ i + 1 }}</td>
             <td>{{ p.jugador }}</td>
             <td>{{ p.intentosUsados }}</td>

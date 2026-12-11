@@ -1,6 +1,14 @@
-<section class="juego">
+<section class="tarjeta juego">
   <h2>Ongi Etorri {{ configuracion().nombre }} {{ configuracion().apellido }}.</h2>
-  <p>Intentos restantes: <strong>{{ intentosRestantes() }}</strong></p>
+
+  <div class="progreso">
+    <div class="progreso-texto">
+      Intentos restantes: <strong>{{ intentosRestantes() }}</strong> de {{ configuracion().intentos }}
+    </div>
+    <div class="progreso-barra" role="progressbar" [attr.aria-valuenow]="progreso()" aria-valuemin="0" aria-valuemax="100">
+      <div class="progreso-relleno" [style.width.%]="progreso()"></div>
+    </div>
+  </div>
 
   <form [formGroup]="form" (ngSubmit)="enviar()" class="entrada">
     <label for="numero">Tu número (entre 0 y {{ configuracion().rango - 1 }})</label>
@@ -11,7 +19,10 @@
 
   <ul class="historial">
     @for (intento of intentos(); track $index) {
-      <li [class]="intento.tipo">{{ intento.numero }} → {{ intento.texto }}</li>
+      <li>
+        <span class="numero">{{ intento.numero }}</span>
+        <span class="pista" [class]="'pista ' + intento.tipo">{{ intento.texto }}</span>
+      </li>
     }
   </ul>
 
@@ -20,5 +31,8 @@
   }
   @if (ganado()) {
     <p class="final ganado">¡Enhorabuena, has adivinado el número!</p>
+  }
+  @if (terminado()) {
+    <button type="button" class="secundario" (click)="reiniciar()">Nueva partida</button>
   }
 </section>

@@ -1,11 +1,13 @@
-.ranking {
-  max-width: 420px;
-  margin: 1rem auto 2rem;
-  padding: 1.5rem;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  font-family: system-ui, sans-serif;
+.titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aviso {
+  font-size: 0.85rem;
+  color: #1e40af;
+  margin: 0 0 0.5rem;
 }
 
 table {
@@ -15,7 +17,12 @@ table {
 }
 
 th, td {
-  padding: 0.35rem;
-  border-bottom: 1px solid #eee;
+  padding: 0.4rem;
+  border-bottom: 1px solid #e2e8f0;
   text-align: left;
+}
+
+tr.resaltada td {
+  background: #dbeafe;
+  font-weight: 600;
 }

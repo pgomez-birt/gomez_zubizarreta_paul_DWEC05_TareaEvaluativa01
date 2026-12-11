@@ -16,10 +16,27 @@ const MAX_ENTRADAS = 10;
 export class RankingService {
   readonly partidas = signal<Partida[]>(this.leer());
 
+  /** Número de intentos seleccionado en el gráfico; resalta esas filas en el ranking. */
+  readonly resaltado = signal<number | null>(null);
+
   registrar(partida: Partida): void {
     const lista = [...this.partidas(), partida]
       .sort((a, b) => a.intentosUsados - b.intentosUsados || b.rango - a.rango)
       .slice(0, MAX_ENTRADAS);
+    this.guardar(lista);
+  }
+
+  /** Selecciona un número de intentos, o lo deselecciona si ya estaba seleccionado. */
+  alternarResaltado(intentos: number): void {
+    this.resaltado.update((actual) => (actual === intentos ? null : intentos));
+  }
+
+  borrar(): void {
+    this.resaltado.set(null);
+    this.guardar([]);
+  }
+
+  private guardar(lista: Partida[]): void {
     this.partidas.set(lista);
     localStorage.setItem(CLAVE, JSON.stringify(lista));
   }
