@@ -55,7 +55,7 @@ export class ConfiguracionForm {
   /** Mensaje de feedback para un campo, o null si el campo es correcto o aún no se ha tocado. */
   mensaje(campo: 'nombre' | 'apellido' | 'rango' | 'intentos'): string | null {
     const control = this.form.get(campo);
-    if (!control || !control.dirty || control.valid) {
+    if (!control || control.disabled || !control.dirty || control.valid) {
       return null;
     }
     const e = control.errors ?? {};
@@ -78,7 +78,7 @@ export class ConfiguracionForm {
   /** Muestra el tick verde cuando un campo ha sido editado y es válido. */
   correcto(campo: 'nombre' | 'apellido' | 'rango' | 'intentos'): boolean {
     const control = this.form.get(campo);
-    return !!control && control.dirty && control.valid;
+    return !!control && control.enabled && control.dirty && control.valid;
   }
 
   recoger(): void {
@@ -86,6 +86,7 @@ export class ConfiguracionForm {
       return;
     }
     const v = this.form.getRawValue();
+    this.form.disable();
     this.recogida.emit(
       new Configuracion(v.nombre.trim(), v.apellido.trim(), Number(v.rango), Number(v.intentos)),
     );
